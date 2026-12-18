@@ -1,0 +1,21 @@
+# Verified against the user's ACX720/ACX735 user manual V2.12 and vendor V2 pin list.
+# ACX720 original/V2, XC7A35TFGG484-2. Do not use unchanged on ACX720-V3/Gowin.
+set_property PACKAGE_PIN Y18 [get_ports clk]
+set_property PACKAGE_PIN B21 [get_ports reset_n]
+set_property PACKAGE_PIN J21 [get_ports uart_rx]
+set_property PACKAGE_PIN M15 [get_ports uart_tx]
+set_property IOSTANDARD LVCMOS33 [get_ports {clk reset_n uart_rx uart_tx led[*]}]
+set_property PACKAGE_PIN M22 [get_ports {led[0]}]
+set_property PACKAGE_PIN N22 [get_ports {led[1]}]
+set_property PACKAGE_PIN L21 [get_ports {led[2]}]
+set_property PACKAGE_PIN K21 [get_ports {led[3]}]
+set_property PACKAGE_PIN K22 [get_ports {led[4]}]
+set_property PACKAGE_PIN J22 [get_ports {led[5]}]
+set_property PACKAGE_PIN H22 [get_ports {led[6]}]
+set_property PACKAGE_PIN M21 [get_ports {led[7]}]
+create_clock -name clk -period 20.000 [get_ports clk]
+set_false_path -from [get_ports reset_n]
+set_false_path -from [get_ports uart_rx]
+set_output_delay -clock clk 0.000 [get_ports {uart_tx led[*]}]
+set_property BITSTREAM.CONFIG.UNUSEDPIN Pullnone [current_design]
+# Configuration voltage is board-dependent; confirm hardware revision before bitstream.
